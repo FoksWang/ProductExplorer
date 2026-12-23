@@ -11,13 +11,17 @@ final class ProductListViewModel: ObservableObject {
     
     @Published private(set) var state: State = .loading
     
-    private let api = ProductAPI()
+    private let repository: ProductFetching
+    
+    init(repository: ProductFetching = ProductRepository()) {
+        self.repository = repository
+    }
     
     func load() async {
         state = .loading
         
         do {
-            let products = try await api.fetchProducts()
+            let products = try await repository.fetchProducts()
             
             guard !Task.isCancelled else { return }
             

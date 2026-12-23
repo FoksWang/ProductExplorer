@@ -1,6 +1,10 @@
 import Foundation
 
-struct ProductAPI {
+nonisolated protocol ProductFetching {
+    func fetchProducts() async throws -> [Product]
+}
+
+nonisolated struct ProductAPI: ProductFetching {
     private let session: URLSession
     
     init(session: URLSession = .shared) {
