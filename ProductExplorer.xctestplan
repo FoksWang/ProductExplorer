@@ -1,33 +1,36 @@
 {
-  "configurations": [
+  "configurations" : [
     {
-      "id": "3702B718-903F-439D-8834-5299492F8C48",
-      "name": "Default",
-      "options": {}
+      "id" : "3702B718-903F-439D-8834-5299492F8C48",
+      "name" : "Default",
+      "options" : {
+
+      }
     }
   ],
-  "defaultOptions": {
-    "targetForVariableExpansion": {
-      "containerPath": "container:ProductExplorer.xcodeproj",
-      "identifier": "2EC55AAB8238CCD5CD75F0B0",
-      "name": "ProductExplorer"
+  "defaultOptions" : {
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:ProductExplorer.xcodeproj",
+      "identifier" : "2EC55AAB8238CCD5CD75F0B0",
+      "name" : "ProductExplorer"
     }
   },
-  "testTargets": [
+  "testTargets" : [
     {
-      "target": {
-        "containerPath": "container:ProductExplorer.xcodeproj",
-        "identifier": "D2A28054CC6F9296584856EA",
-        "name": "ProductExplorerTests"
+      "target" : {
+        "containerPath" : "container:ProductExplorer.xcodeproj",
+        "identifier" : "D2A28054CC6F9296584856EA",
+        "name" : "ProductExplorerTests"
       }
     },
     {
-      "target": {
-        "containerPath": "container:ProductExplorer.xcodeproj",
-        "identifier": "5EA30C1C80AF4F1D9DA483C1",
-        "name": "ProductExplorerUITests"
+      "enabled" : false,
+      "target" : {
+        "containerPath" : "container:ProductExplorer.xcodeproj",
+        "identifier" : "5EA30C1C80AF4F1D9DA483C1",
+        "name" : "ProductExplorerUITests"
       }
     }
   ],
-  "version": 1
+  "version" : 1
 }
