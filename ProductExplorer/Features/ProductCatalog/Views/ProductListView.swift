@@ -4,12 +4,27 @@ struct ProductListView: View {
     @StateObject private var viewModel = ProductListViewModel()
     @State private var retryCount = 0
     @State private var filter = ProductFilter()
+    @AppStorage("isDarkMode") private var isDarkMode = false
     
     var body: some View {
         NavigationStack {
             content
                 .navigationTitle("Products")
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button {
+                            isDarkMode.toggle()
+                        } label: {
+                            Label(
+                                isDarkMode ? "Use light mode" : "Use dark mode",
+                                systemImage: isDarkMode ? "sun.max" : "moon"
+                            )
+                            .labelStyle(.titleAndIcon)
+                        }
+                    }
+                }
         }
+        .preferredColorScheme(isDarkMode ? .dark : .light)
         .task(id: retryCount) {
             await viewModel.load()
         }
