@@ -4,7 +4,7 @@ import SwiftUI
 struct ProductExplorerApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ProductListView()
         }
     }
 }
