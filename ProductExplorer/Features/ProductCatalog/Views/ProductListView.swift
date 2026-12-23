@@ -5,7 +5,7 @@ struct ProductListView: View {
     @State private var retryCount = 0
     @State private var filter = ProductFilter()
     @AppStorage("isDarkMode") private var isDarkMode = false
-    
+
     var body: some View {
         NavigationStack {
             content
@@ -29,42 +29,42 @@ struct ProductListView: View {
             await viewModel.load()
         }
     }
-    
+
     @ViewBuilder
     private var content: some View {
         switch viewModel.state {
         case .loading:
             ProgressView("Loading products...")
-            
+
         case .loaded(let products):
             if products.isEmpty {
                 Text("No products available.")
             } else {
                 let results = filter.apply(to: products)
                 let categories = Set(products.map(\.category)).sorted()
-                
+
                 List {
                     Picker("Category", selection: $filter.category) {
                         Text("All categories")
                             .tag(nil as String?)
-                        
+
                         ForEach(categories, id: \.self) { category in
                             Text(category.capitalized)
                                 .tag(Optional(category))
                         }
                     }
                     .pickerStyle(.menu)
-                    
+
                     if results.isEmpty {
                         VStack(alignment: .leading, spacing: 12) {
                             Text("No matching products.")
-                            
+
                             Button("Clear filters") {
                                 filter = ProductFilter()
                             }
                         }
                     }
-                    
+
                     ForEach(results) { product in
                         NavigationLink {
                             ProductDetailView(product: product)
@@ -78,14 +78,14 @@ struct ProductListView: View {
                     prompt: "Search products"
                 )
             }
-            
+
         case .failed(let error):
             VStack(spacing: 12) {
                 Text("Couldn't load products.")
-                
+
                 Text(error.localizedDescription)
                     .foregroundStyle(.secondary)
-                
+
                 Button("Retry") {
                     retryCount += 1
                 }
