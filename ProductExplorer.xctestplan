@@ -24,7 +24,6 @@
       }
     },
     {
-      "enabled" : false,
       "target" : {
         "containerPath" : "container:ProductExplorer.xcodeproj",
         "identifier" : "5EA30C1C80AF4F1D9DA483C1",

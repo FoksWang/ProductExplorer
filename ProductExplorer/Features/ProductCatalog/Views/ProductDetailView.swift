@@ -11,6 +11,7 @@ struct ProductDetailView: View {
 
                 Text(product.title)
                     .font(.title2.bold())
+                    .accessibilityIdentifier("productDetailTitle")
 
                 Text(product.price, format: .productPrice)
                     .font(.headline)

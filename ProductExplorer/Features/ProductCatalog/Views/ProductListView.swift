@@ -21,6 +21,7 @@ struct ProductListView: View {
                             )
                             .labelStyle(.titleAndIcon)
                         }
+                        .accessibilityIdentifier("themeToggle")
                     }
                 }
         }
@@ -71,6 +72,7 @@ struct ProductListView: View {
                         } label: {
                             ProductRow(product: product)
                         }
+                        .accessibilityIdentifier("productRow_\(product.id)")
                     }
                 }
                 .searchable(
